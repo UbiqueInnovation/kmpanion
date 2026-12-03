@@ -1,6 +1,8 @@
 @file:Suppress("UnstableApiUsage")
 
 import org.gradle.api.tasks.testing.logging.TestExceptionFormat
+import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
+import org.jetbrains.kotlin.gradle.plugin.KotlinPublicationFormat
 
 plugins {
 	alias(libs.plugins.kotlin.multiplatform)
@@ -81,6 +83,11 @@ kotlin {
 
 	compilerOptions {
 		freeCompilerArgs.add("-Xexpect-actual-classes")
+	}
+
+	@OptIn(ExperimentalKotlinGradlePluginApi::class)
+	publishing {
+		publicationFormat.set(KotlinPublicationFormat.KOTLIN_ARCHIVE)
 	}
 }
 
